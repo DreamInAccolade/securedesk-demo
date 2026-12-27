@@ -1,0 +1,35 @@
+# SecureDesk lab. Everything stays on your machine.
+#   docker compose up --build                     simulated model (no download)
+#   docker compose --profile ollama up --build    plus a local Ollama server
+services:
+  securedesk:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # reachable from this computer only
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SECUREDESK_LAB: "1"
+      SECUREDESK_VULNS: ${SECUREDESK_VULNS:-none}
+      SECUREDESK_MODEL: ${SECUREDESK_MODEL:-simulated}
+      OLLAMA_URL: http://ollama:11434
+    volumes:
+      - securedesk-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  ollama:
+    image: ollama/ollama
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  securedesk-data:
+  ollama-models:

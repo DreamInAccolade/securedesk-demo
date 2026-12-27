@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d4f61"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker></defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="60" y="78" font-size="46" font-weight="700" fill="#16202b">One question, eight checkpoints</text>
+<text x="60" y="124" font-size="27" fill="#4b5b6b">What SecureDesk checks between the message and the answer, and the lecture that builds it</text>
+<rect x="40" y="190" width="350" height="160" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="215.0" y="245" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">1  Sign-in</text>
+<text x="215.0" y="279" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">who is asking</text>
+<text x="215.0" y="314" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">(given at the start)</text>
+<line x1="390" y1="270" x2="425" y2="270" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="425" y="190" width="350" height="160" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="600.0" y="245" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">2  Limits</text>
+<text x="600.0" y="279" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">rate, size, daily budget</text>
+<text x="600.0" y="314" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">lecture 32</text>
+<line x1="775" y1="270" x2="810" y2="270" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="810" y="190" width="350" height="160" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="985.0" y="245" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">3  Retrieval</text>
+<text x="985.0" y="279" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">only what this role may read</text>
+<text x="985.0" y="314" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">lecture 22</text>
+<line x1="1160" y1="270" x2="1195" y2="270" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="1195" y="190" width="350" height="160" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="1370.0" y="245" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">4  Prompt</text>
+<text x="1370.0" y="279" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">rules apart from other text</text>
+<text x="1370.0" y="314" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">lecture 11</text>
+<rect x="40" y="390" width="350" height="160" rx="14" fill="#fdecc8" stroke="#b7791f" stroke-width="3"/>
+<text x="215.0" y="462" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">5  Model</text>
+<text x="215.0" y="497" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">may be fooled</text>
+<line x1="390" y1="470" x2="425" y2="470" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="425" y="390" width="350" height="160" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="600.0" y="445" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">6  Tools</text>
+<text x="600.0" y="479" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">role, arguments, approval</text>
+<text x="600.0" y="514" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">lectures 25 and 26</text>
+<line x1="775" y1="470" x2="810" y2="470" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="810" y="390" width="350" height="160" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="985.0" y="445" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">7  Redaction</text>
+<text x="985.0" y="479" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">masks by role</text>
+<text x="985.0" y="514" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">lecture 16</text>
+<line x1="1160" y1="470" x2="1195" y2="470" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="1195" y="390" width="350" height="160" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="1370.0" y="445" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">8  Output</text>
+<text x="1370.0" y="479" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">no link to an unknown site</text>
+<text x="1370.0" y="514" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">lecture 29</text>
+<rect x="40" y="610" width="1505" height="85" rx="14" fill="#e6f4ea" stroke="#2e7d4f" stroke-width="3"/>
+<text x="792.5" y="660" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">Audit trail: every chat, every tool call, every upload and every limit refusal is recorded, with sensitive data masked</text>
+<rect x="40" y="725" width="1505" height="85" rx="14" fill="#fde3e1" stroke="#c0392b" stroke-width="3"/>
+<text x="792.5" y="777" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">The controls around the model hold even when the model in the middle is fooled</text>
+</svg>

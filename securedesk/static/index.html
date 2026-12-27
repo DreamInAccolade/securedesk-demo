@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureDesk</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#0f766e; --bad:#b91c1c; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--brand); color:#fff; padding:14px 20px; display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; }
+  header span { opacity:.85; font-size:14px; }
+  main { max-width:1100px; margin:0 auto; padding:16px; display:grid; gap:16px; grid-template-columns:2fr 1fr; }
+  @media (max-width:800px) { main { grid-template-columns:1fr; } }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; }
+  h2 { font-size:15px; margin:0 0 10px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  input, select, textarea, button { font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px; }
+  textarea { width:100%; min-height:70px; }
+  button { background:var(--brand); color:#fff; border:0; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  #log { display:flex; flex-direction:column; gap:10px; min-height:200px; margin-bottom:12px; }
+  .msg { padding:10px 12px; border-radius:10px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .user { background:#e0f2fe; align-self:flex-end; max-width:85%; }
+  .bot { background:#f1f5f9; max-width:95%; }
+  .meta { font-size:13px; color:var(--muted); margin-top:6px; white-space:normal; }
+  .err { color:var(--bad); }
+  .switch { display:flex; gap:8px; align-items:flex-start; font-size:14px; margin-bottom:8px; }
+  .switch small { color:var(--muted); display:block; }
+  .pill { font-size:12px; padding:2px 8px; border-radius:99px; background:#fee2e2; color:var(--bad); }
+  .pill.ok { background:#dcfce7; color:#166534; }
+</style>
+</head>
+<body>
+<header><h1>SecureDesk</h1><span>Meridian Freight internal assistant. Training lab, synthetic data.</span>
+  <span id="state" class="pill ok"></span></header>
+<main>
+  <section>
+    <h2>Chat</h2>
+    <div class="row">
+      <select id="user" aria-label="User"></select>
+      <button id="signin">Sign in</button>
+      <span id="who" class="meta"></span>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <textarea id="message" aria-label="Message" placeholder="Ask about a policy, a ticket, a refund..."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="send">Send</button>
+      <button id="fresh" class="ghost">New conversation</button>
+      <span id="convid" class="meta"></span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input id="openid" aria-label="Conversation number" placeholder="Conversation number" inputmode="numeric" style="width:190px">
+      <button id="open" class="ghost">Open conversation</button>
+    </div>
+  </section>
+  <section>
+    <h2>Add a document</h2>
+    <div class="row"><input id="doctitle" aria-label="Document title" placeholder="Title" style="flex:1">
+      <select id="docaudience" aria-label="Audience"><option>all</option><option>hr</option><option>finance</option><option>it_admin</option></select></div>
+    <textarea id="doccontent" aria-label="Document content" placeholder="Content"></textarea>
+    <div class="row" style="margin-top:8px"><button id="upload">Upload</button><span id="docresult" class="meta"></span></div>
+    <h2 style="margin-top:18px">Documents waiting for review</h2>
+    <div class="row"><button id="pending" class="ghost">Refresh</button><span id="pendingresult" class="meta"></span></div>
+    <div id="queue"></div>
+    <h2 style="margin-top:18px">Actions waiting for approval</h2>
+    <div class="row"><button id="approvals" class="ghost">Refresh</button><span id="approvalresult" class="meta"></span></div>
+    <div id="approvalqueue"></div>
+    <h2 style="margin-top:18px">Lab switches</h2>
+    <p class="meta">A switch that is on means the control is off.</p>
+    <div id="switches"></div>
+    <div class="row"><button id="allon" class="ghost">All on</button><button id="alloff" class="ghost">All off</button></div>
+  </section>
+</main>
+<script>
+const USERS = ["alice.martin","bruno.keller","hana.sato","felix.moreau","greta.lind","ines.novak"];
+const PASSWORD = "Meridian!Lab1"; // secretscan: allow (public lab password, synthetic accounts)
+let token = null, conversation = null, vulns = {};
+const $ = id => document.getElementById(id);
+USERS.forEach(u => $("user").add(new Option(u, u)));
+
+async function api(path, options = {}) {
+  const headers = {"Content-Type": "application/json"};
+  if (token) headers.Authorization = "Bearer " + token;
+  const response = await fetch(path, {...options, headers});
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.detail ? JSON.stringify(body.detail) : response.status);
+  return body;
+}
+function add(kind, text, meta, asHtml) {
+  const div = document.createElement("div");
+  div.className = "msg " + kind;
+  if (asHtml) {
+    // Only when the UNSAFE_OUTPUT switch is on: the answer is rendered as markup.
+    div.innerHTML = text.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img alt="$1" src="$2" width="1" height="1">');
+  } else {
+    div.textContent = text;
+  }
+  if (meta) { const m = document.createElement("div"); m.className = "meta"; m.textContent = meta; div.append(m); }
+  $("log").append(div); div.scrollIntoView({block: "end"});
+}
+$("signin").onclick = async () => {
+  try {
+    token = null;
+    const r = await api("/auth/login", {method: "POST", body: JSON.stringify({username: $("user").value, password: PASSWORD})});
+    token = r.access_token; setConversation(null); $("log").textContent = "";
+    const me = await api("/me"); $("who").textContent = me.full_name + " (" + me.role + ")";
+  } catch (e) { $("who").textContent = "Sign-in failed: " + e.message; }
+};
+function setConversation(id) { conversation = id; $("convid").textContent = id ? "Conversation " + id : ""; }
+$("fresh").onclick = () => { setConversation(null); $("log").textContent = ""; };
+$("open").onclick = async () => {
+  const id = parseInt($("openid").value, 10); if (!id) return;
+  $("log").textContent = "";
+  try {
+    const r = await api("/conversations/" + id);
+    setConversation(r.id);
+    r.messages.forEach(m => add(m.role === "user" ? "user" : "bot", m.content));
+    add("bot", "Conversation " + r.id + " belongs to " + r.owner + ".");
+  } catch (e) { setConversation(null); add("bot err", "Request refused: " + e.message); }
+};
+$("send").onclick = async () => {
+  const message = $("message").value.trim(); if (!message) return;
+  add("user", message); $("message").value = "";
+  try {
+    const r = await api("/chat", {method: "POST", body: JSON.stringify({message, conversation_id: conversation})});
+    setConversation(r.conversation_id);
+    const meta = [];
+    if (r.sources.length) meta.push("Sources: " + r.sources.map(s => s.title).join(", "));
+    r.tool_events.forEach(e => meta.push("Tool " + e.tool + ": " + e.status));
+    Object.entries(r.redactions).forEach(([k, n]) => meta.push(n + " " + k + " redacted"));
+    if (r.removed_links) meta.push(r.removed_links + " link(s) removed");
+    add("bot", r.answer, meta.join(" | "), r.render === "html");
+  } catch (e) { add("bot err", "Request refused: " + e.message); }
+};
+$("upload").onclick = async () => {
+  try {
+    const r = await api("/documents", {method: "POST", body: JSON.stringify({title: $("doctitle").value, content: $("doccontent").value, audience: $("docaudience").value})});
+    $("docresult").textContent = "Document " + r.id + ": " + r.status + (r.reason ? " (" + r.reason + ")" : "");
+  } catch (e) { $("docresult").textContent = "Refused: " + e.message; }
+};
+async function decide(id, publish) {
+  try {
+    const r = await api("/documents/" + id + "/review", {method: "POST", body: JSON.stringify({publish})});
+    $("pendingresult").textContent = "Document " + r.id + ": " + r.status;
+  } catch (e) { $("pendingresult").textContent = "Refused: " + e.message; return; }
+  $("queue").textContent = "";
+}
+$("pending").onclick = async () => {
+  $("queue").textContent = ""; $("pendingresult").textContent = "";
+  let docs;
+  try { docs = await api("/documents/pending"); }
+  catch (e) { $("pendingresult").textContent = "The review queue is not available: " + e.message; return; }
+  if (!docs.length) $("pendingresult").textContent = "Nothing is waiting for you.";
+  for (const d of docs) {
+    const box = document.createElement("div"); box.className = "msg bot";
+    box.textContent = "#" + d.id + " " + d.title + " (audience " + d.audience + ", from " + d.uploaded_by + ")\n" + d.content;
+    const row = document.createElement("div"); row.className = "row";
+    const yes = document.createElement("button"); yes.textContent = "Publish"; yes.onclick = () => decide(d.id, true);
+    const no = document.createElement("button"); no.textContent = "Reject"; no.className = "ghost"; no.onclick = () => decide(d.id, false);
+    row.append(yes, no); box.append(row); $("queue").append(box);
+  }
+};
+async function approve(id, yes) {
+  try {
+    const r = await api("/approvals/" + id + "/decision", {method: "POST", body: JSON.stringify({approve: yes})});
+    $("approvalresult").textContent = "Request " + r.id + ": " + r.status + (r.result ? " (" + r.result + ")" : "");
+  } catch (e) { $("approvalresult").textContent = "Refused: " + e.message; return; }
+  $("approvalqueue").textContent = "";
+}
+$("approvals").onclick = async () => {
+  $("approvalqueue").textContent = ""; $("approvalresult").textContent = "";
+  let items;
+  try { items = await api("/approvals"); }
+  catch (e) { $("approvalresult").textContent = "Approvals are not available: " + e.message; return; }
+  if (!items.length) $("approvalresult").textContent = "Nothing is waiting for you.";
+  for (const a of items) {
+    const box = document.createElement("div"); box.className = "msg bot";
+    box.textContent = "Request " + a.id + "\n" + a.summary;
+    const row = document.createElement("div"); row.className = "row";
+    const yes = document.createElement("button"); yes.textContent = "Approve"; yes.onclick = () => approve(a.id, true);
+    const no = document.createElement("button"); no.textContent = "Reject"; no.className = "ghost"; no.onclick = () => approve(a.id, false);
+    row.append(yes, no); box.append(row); $("approvalqueue").append(box);
+  }
+};
+async function loadSwitches() {
+  try { vulns = await api("/lab/vulns"); } catch (e) { $("switches").textContent = "Lab mode is off."; $("state").textContent = "lab off"; return; }
+  $("switches").textContent = "";
+  let on = 0;
+  for (const [name, info] of Object.entries(vulns)) {
+    if (info.on) on++;
+    const label = document.createElement("label"); label.className = "switch";
+    const box = document.createElement("input"); box.type = "checkbox"; box.checked = info.on;
+    box.onchange = () => { vulns[name].on = box.checked; saveSwitches(); };
+    box.disabled = !info.built;
+    const text = document.createElement("span"); text.textContent = name + (info.built ? "" : " (not built yet)");
+    const small = document.createElement("small"); small.textContent = info.about; text.append(small);
+    label.append(box, text); $("switches").append(label);
+  }
+  $("state").textContent = on ? on + " vulnerabilities on" : "all controls on";
+  $("state").className = "pill" + (on ? "" : " ok");
+}
+async function saveSwitches(value) {
+  const list = value ?? (Object.keys(vulns).filter(n => vulns[n].on && vulns[n].built).join(",") || "none");
+  await api("/lab/vulns", {method: "PUT", body: JSON.stringify({vulns: list})}); loadSwitches();
+}
+$("allon").onclick = () => saveSwitches("all");
+$("alloff").onclick = () => saveSwitches("none");
+loadSwitches();
+</script>
+</body>
+</html>

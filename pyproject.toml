@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securedesk"
+version = "1.0.0"
+description = "SecureDesk: the enterprise AI assistant secured in the AI Security course"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+    "pydantic==2.14.4",
+    "PyJWT==2.15.1",
+    "httpx2==2.18.1",
+    "mcp==2.4.0",
+    "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.8", "pip-audit==2.10.1"]
+
+[tool.setuptools.packages.find]
+include = ["securedesk*", "attacks*"]
+
+[tool.setuptools.package-data]
+securedesk = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["B008"]  # Depends() in parameter defaults is the FastAPI idiom
+
+[tool.ruff.lint.per-file-ignores]
+"securedesk/seed.py" = ["ISC004"]

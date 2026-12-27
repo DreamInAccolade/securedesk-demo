@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d4f61"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker></defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="60" y="78" font-size="46" font-weight="700" fill="#16202b">A sensitive action: nothing runs until a second person says yes</text>
+<text x="60" y="124" font-size="27" fill="#4b5b6b">The path of a refund, from the model&#x27;s request to the payment</text>
+<rect x="50" y="300" width="225" height="170" rx="14" fill="#fdecc8" stroke="#b7791f" stroke-width="3"/>
+<text x="162.5" y="377" font-size="26" font-weight="700" text-anchor="middle" fill="#16202b">Model asks</text>
+<text x="162.5" y="411" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">for a tool</text>
+<line x1="275" y1="385" x2="305" y2="385" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="305" y="300" width="225" height="170" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="417.5" y="377" font-size="26" font-weight="700" text-anchor="middle" fill="#16202b">Is the tool</text>
+<text x="417.5" y="411" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">offered to this role?</text>
+<line x1="530" y1="385" x2="560" y2="385" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="560" y="300" width="225" height="170" rx="14" fill="#ffffff" stroke="#16202b" stroke-width="3"/>
+<text x="672.5" y="361" font-size="26" font-weight="700" text-anchor="middle" fill="#16202b">Arguments</text>
+<text x="672.5" y="394" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">declared, typed,</text>
+<text x="672.5" y="427" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">business rule</text>
+<line x1="785" y1="385" x2="815" y2="385" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="815" y="300" width="225" height="170" rx="14" fill="#e6f4ea" stroke="#2e7d4f" stroke-width="3"/>
+<text x="927.5" y="377" font-size="26" font-weight="700" text-anchor="middle" fill="#16202b">Stored as</text>
+<text x="927.5" y="411" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">a request</text>
+<line x1="1040" y1="385" x2="1070" y2="385" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="1070" y="300" width="225" height="170" rx="14" fill="#f3e8fb" stroke="#7b4fb5" stroke-width="3"/>
+<text x="1182.5" y="361" font-size="26" font-weight="700" text-anchor="middle" fill="#16202b">Approver</text>
+<text x="1182.5" y="394" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">right role,</text>
+<text x="1182.5" y="427" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">not the requester</text>
+<line x1="1295" y1="385" x2="1325" y2="385" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="1325" y="300" width="225" height="170" rx="14" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="3"/>
+<text x="1437.5" y="361" font-size="26" font-weight="700" text-anchor="middle" fill="#16202b">Runs once</text>
+<text x="1437.5" y="394" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">stored arguments,</text>
+<text x="1437.5" y="427" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">as the requester</text>
+<line x1="417" y1="470" x2="417" y2="560" stroke="#c0392b" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="417" y="595" font-size="23" fill="#c0392b" text-anchor="middle" font-weight="400">no: refused</text>
+<line x1="672" y1="470" x2="672" y2="560" stroke="#c0392b" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="672" y="595" font-size="23" fill="#c0392b" text-anchor="middle" font-weight="400">no: refused</text>
+<line x1="1182" y1="470" x2="1182" y2="560" stroke="#c0392b" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="1182" y="595" font-size="23" fill="#c0392b" text-anchor="middle" font-weight="400">rejects: nothing runs</text>
+<text x="50" y="250" font-size="24" fill="#16202b" text-anchor="start" font-weight="700">Lecture 25</text>
+<text x="815" y="250" font-size="24" fill="#16202b" text-anchor="start" font-weight="700">Lecture 26</text>
+<rect x="50" y="660" width="1500" height="80" rx="14" fill="#e6f4ea" stroke="#2e7d4f" stroke-width="3"/>
+<text x="800.0" y="708" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">Requests, tool refusals and decisions are in the audit trail. The kill switch of lecture 36 stops a tool at every step, after a restart.</text>
+<rect x="50" y="770" width="1500" height="80" rx="14" fill="#fde3e1" stroke="#c0392b" stroke-width="3"/>
+<text x="800.0" y="819" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">The model only asks. Code decides what is allowed. A person decides what is wise.</text>
+</svg>

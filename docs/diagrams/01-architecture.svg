@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d4f61"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker></defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="60" y="78" font-size="46" font-weight="700" fill="#16202b">SecureDesk: architecture and trust boundaries</text>
+<text x="60" y="124" font-size="27" fill="#4b5b6b">Red numbers: where content crosses from a less trusted side to a more trusted one</text>
+<rect x="50" y="230" width="240" height="170" rx="14" fill="#f3e8fb" stroke="#7b4fb5" stroke-width="3"/>
+<text x="170.0" y="307" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">Employee</text>
+<text x="170.0" y="342" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">browser</text>
+<rect x="50" y="440" width="240" height="120" rx="14" fill="#f3e8fb" stroke="#7b4fb5" stroke-width="3"/>
+<text x="170.0" y="492" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">Author</text>
+<text x="170.0" y="527" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">of a document</text>
+<rect x="50" y="690" width="240" height="120" rx="14" fill="#eeeeee" stroke="#777777" stroke-width="3"/>
+<text x="170.0" y="759" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">MCP client</text>
+<rect x="420" y="230" width="300" height="420" rx="14" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="3"/>
+<text x="570.0" y="398" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">SecureDesk API</text>
+<text x="570.0" y="432" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">FastAPI</text>
+<text x="570.0" y="467" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">sign-in, roles,</text>
+<text x="570.0" y="501" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">limits, audit trail</text>
+<rect x="420" y="690" width="300" height="120" rx="14" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="3"/>
+<text x="570.0" y="742" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">MCP server</text>
+<text x="570.0" y="777" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">by token</text>
+<rect x="860" y="200" width="300" height="120" rx="14" fill="#e6f4ea" stroke="#2e7d4f" stroke-width="3"/>
+<text x="1010.0" y="252" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">Knowledge base</text>
+<text x="1010.0" y="287" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">documents, chunks</text>
+<rect x="860" y="370" width="300" height="130" rx="14" fill="#fdecc8" stroke="#b7791f" stroke-width="3"/>
+<text x="1010.0" y="427" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">Model</text>
+<text x="1010.0" y="462" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">simulated or Ollama</text>
+<rect x="860" y="550" width="300" height="130" rx="14" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="3"/>
+<text x="1010.0" y="591" font-size="26" font-weight="700" text-anchor="middle" fill="#16202b">Tools</text>
+<text x="1010.0" y="624" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">tickets, records, email,</text>
+<text x="1010.0" y="657" font-size="22" font-weight="400" text-anchor="middle" fill="#16202b">refunds, memory</text>
+<rect x="1290" y="550" width="260" height="130" rx="14" fill="#f3e8fb" stroke="#7b4fb5" stroke-width="3"/>
+<text x="1420.0" y="607" font-size="27" font-weight="700" text-anchor="middle" fill="#16202b">Approver</text>
+<text x="1420.0" y="642" font-size="23" font-weight="400" text-anchor="middle" fill="#16202b">a second person</text>
+<line x1="290" y1="285" x2="420" y2="285" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<circle cx="355" cy="285" r="22" fill="#c0392b"/><text x="355" y="294" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<line x1="420" y1="350" x2="290" y2="350" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<circle cx="355" cy="350" r="22" fill="#c0392b"/><text x="355" y="359" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<line x1="290" y1="500" x2="420" y2="500" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<circle cx="355" cy="500" r="22" fill="#c0392b"/><text x="355" y="509" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<line x1="720" y1="260" x2="860" y2="260" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="730" y="215" font-size="21" fill="#4b5b6b" text-anchor="start" font-weight="400">store,</text>
+<text x="730" y="242" font-size="21" fill="#4b5b6b" text-anchor="start" font-weight="400">search</text>
+<line x1="720" y1="405" x2="860" y2="405" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<circle cx="790" cy="405" r="22" fill="#c0392b"/><text x="790" y="414" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<line x1="860" y1="465" x2="720" y2="465" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<circle cx="790" cy="465" r="22" fill="#c0392b"/><text x="790" y="474" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<line x1="720" y1="615" x2="860" y2="615" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="730" y="570" font-size="21" fill="#4b5b6b" text-anchor="start" font-weight="400">checked</text>
+<text x="730" y="597" font-size="21" fill="#4b5b6b" text-anchor="start" font-weight="400">calls</text>
+<line x1="1160" y1="615" x2="1290" y2="615" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="1225.0" y="603.0" font-size="22" fill="#4b5b6b" text-anchor="middle" font-weight="400">asks</text>
+<line x1="290" y1="750" x2="420" y2="750" stroke="#3d4f61" stroke-width="3.5" marker-end="url(#a)"/>
+<circle cx="355" cy="750" r="22" fill="#c0392b"/><text x="355" y="759" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<line x1="720" y1="750" x2="1010" y2="750" stroke="#3d4f61" stroke-width="3.5" stroke-dasharray="10 8" marker-end="url(#a)"/>
+<line x1="1010" y1="750" x2="1010" y2="680" stroke="#3d4f61" stroke-width="3.5" stroke-dasharray="10 8" marker-end="url(#a)"/>
+<text x="865" y="790" font-size="22" fill="#4b5b6b" text-anchor="start" font-weight="400">same tools, same rules</text>
+<text x="1215" y="200" font-size="25" fill="#c0392b" text-anchor="start" font-weight="700">Trust boundaries</text>
+<text x="1215" y="245" font-size="23" fill="#16202b" text-anchor="start" font-weight="400">1  User message</text>
+<text x="1215" y="285" font-size="23" fill="#16202b" text-anchor="start" font-weight="400">2  Uploaded document</text>
+<text x="1215" y="325" font-size="23" fill="#16202b" text-anchor="start" font-weight="400">3  Context into the model</text>
+<text x="1215" y="365" font-size="23" fill="#16202b" text-anchor="start" font-weight="400">4  Model output</text>
+<text x="1215" y="405" font-size="23" fill="#16202b" text-anchor="start" font-weight="400">5  Answer to the browser</text>
+<text x="1215" y="445" font-size="23" fill="#16202b" text-anchor="start" font-weight="400">6  Call from an MCP client</text>
+</svg>
