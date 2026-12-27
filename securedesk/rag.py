@@ -153,9 +153,6 @@ def retrieve(user: User, question: str, top_k: int | None = None) -> list[dict]:
            " WHERE d.status = 'published'")
     params: tuple = ()
     # --- lecture 22: the permission filter is part of the query ---
-    if not settings.vulnerable("RAG_NO_ACL"):
-        sql += " AND d.audience IN ('all', ?)"
-        params = (user.role,)
     # --- end lecture 22 ---
     with session() as conn:
         rows = conn.execute(sql, params).fetchall()
